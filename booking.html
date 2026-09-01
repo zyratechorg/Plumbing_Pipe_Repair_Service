@@ -110,14 +110,21 @@
     <!-- =======================================================================
          BOOKING: SECTION 1 — BOOKING HERO
          ======================================================================= -->
-    <section class="hero-home-1" aria-labelledby="booking-hero-title">
+    <section class="page-header-hero page-header-booking" aria-labelledby="booking-hero-title">
       <div class="container">
-        <div class="section-header text-center" style="max-width: 750px; margin-bottom: 0;">
+        <div class="section-header text-center" style="max-width: 800px; margin: 0 auto;">
           <div class="eyebrow"><i class="bi bi-calendar-check"></i> HASSLE-FREE SCHEDULING</div>
           <h1 id="booking-hero-title">Book a Plumbing Service</h1>
           <p class="lead">
             Select your service needs and convenient arrival window below. Our certified master plumbers arrive punctually with fully equipped mobile units to solve your plumbing problem quickly.
           </p>
+          <nav aria-label="breadcrumb">
+            <div class="page-breadcrumb">
+              <a href="index.html"><i class="bi bi-house-door-fill"></i> Home</a>
+              <span class="separator"><i class="bi bi-chevron-right"></i></span>
+              <span class="active-page">Booking</span>
+            </div>
+          </nav>
         </div>
       </div>
     </section>
@@ -202,7 +209,10 @@
               <!-- Preferred Date -->
               <div class="form-group">
                 <label for="preferredDate" class="form-label">Preferred Date <span class="req">*</span></label>
-                <input type="date" id="preferredDate" name="preferredDate" class="form-control" required>
+                <div class="custom-date-picker-wrapper" style="cursor: pointer;" onclick="const inp=this.querySelector('input'); if(inp && inp.showPicker) inp.showPicker();">
+                  <input type="date" id="preferredDate" name="preferredDate" class="form-control" style="cursor: pointer;" required onclick="if(this.showPicker) this.showPicker();">
+                  <i class="bi bi-calendar-event date-icon"></i>
+                </div>
               </div>
 
               <!-- Preferred Time Window -->
@@ -378,8 +388,8 @@
 
   <div class="mobile-call-bar">
     <div class="mobile-call-bar-inner">
-      <a href="tel:+18005557586" class="btn btn-primary"><i class="bi bi-telephone-fill"></i> Call Now</a>
       <a href="booking.html" class="btn btn-accent"><i class="bi bi-calendar2-check"></i> Book Online</a>
+      <a href="tel:+18005557586" class="btn btn-primary"><i class="bi bi-telephone-fill"></i> Call Now</a>
     </div>
   </div>
 

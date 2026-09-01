@@ -4,6 +4,7 @@
    ========================================================================== */
 
 [data-theme="dark"] {
+  color-scheme: dark;
   /* Surface Overrides */
   --surface-bg: #07131F;
   --surface-card: #0D1E30;
@@ -93,6 +94,26 @@
 
 /* Hero Section */
 [data-theme="dark"] .hero-home-1 {
+  background: linear-gradient(135deg, #07131F 0%, #0D1E30 100%);
+}
+
+[data-theme="dark"] .page-header-hero,
+[data-theme="dark"] .hero-page-bg {
+  background: linear-gradient(135deg, rgba(7, 19, 31, 0.96) 0%, rgba(13, 30, 48, 0.94) 100%), 
+              url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+[data-theme="dark"] .page-header-services {
+  background: linear-gradient(135deg, rgba(7, 19, 31, 0.94) 0%, rgba(13, 30, 48, 0.90) 100%), 
+              url('../images/services-hero-bg.jpg') center/cover no-repeat;
+}
+
+[data-theme="dark"] .page-header-contact {
+  background: linear-gradient(135deg, rgba(7, 19, 31, 0.94) 0%, rgba(13, 30, 48, 0.90) 100%), 
+              url('../images/contact-hero-bg.jpg') center/cover no-repeat;
+}
+
+[data-theme="dark"] .page-header-booking {
   background: linear-gradient(135deg, #07131F 0%, #0D1E30 100%);
 }
 
@@ -223,6 +244,46 @@
   background-color: #091726;
 }
 
+[data-theme="dark"] ::placeholder,
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .form-textarea::placeholder {
+  color: #94A3B8;
+  opacity: 0.85;
+}
+
+[data-theme="dark"] select.form-select option {
+  background-color: #07131F;
+  color: #F1F5F9;
+}
+
+/* Date & Time Picker Calendar Icon Pure White in Dark Mode */
+[data-theme="dark"] input[type="date"],
+[data-theme="dark"] input[type="time"],
+[data-theme="dark"] input[type="datetime-local"],
+body[data-theme="dark"] input[type="date"],
+html[data-theme="dark"] input[type="date"] {
+  color-scheme: dark !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .custom-date-picker-wrapper .date-icon {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+body[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] .form-control[type="date"]::-webkit-calendar-picker-indicator {
+  display: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 [data-theme="dark"] .emergency-toggle-box {
   background: #091726;
   border-color: #1E3853;
@@ -280,14 +341,26 @@
 }
 
 [data-theme="dark"] .btn-primary {
+  background-color: #0D1E30;
+  border-color: #1E3853;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background-color: #162E47;
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-accent {
   background-color: var(--accent);
   border-color: var(--accent);
   color: #FFFFFF;
 }
 
-[data-theme="dark"] .btn-primary:hover {
-  background-color: #E05822;
-  border-color: #E05822;
+[data-theme="dark"] .btn-accent:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
   color: #FFFFFF;
 }
 

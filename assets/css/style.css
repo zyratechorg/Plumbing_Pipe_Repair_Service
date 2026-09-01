@@ -766,24 +766,126 @@ ul, ol {
   padding-bottom: clamp(60px, 8vw, 100px);
 }
 
-.hero-page-bg {
+.hero-page-bg,
+.page-header-hero {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(80px, 10vw, 120px);
-  padding-bottom: clamp(80px, 10vw, 120px);
+  min-height: 320px;
+  padding-top: clamp(60px, 7vw, 90px);
+  padding-bottom: clamp(60px, 7vw, 90px);
+  background: linear-gradient(135deg, rgba(11, 31, 51, 0.94) 0%, rgba(18, 48, 77, 0.90) 100%), 
+              url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
   color: var(--white);
+  display: flex;
+  align-items: center;
+}
+
+.page-header-services {
+  background: linear-gradient(135deg, rgba(11, 31, 51, 0.88) 0%, rgba(18, 48, 77, 0.84) 100%), 
+              url('../images/services-hero-bg.jpg') center/cover no-repeat;
+}
+
+.page-header-contact {
+  background: linear-gradient(135deg, rgba(11, 31, 51, 0.88) 0%, rgba(18, 48, 77, 0.84) 100%), 
+              url('../images/contact-hero-bg.jpg') center/cover no-repeat;
+}
+
+.page-header-booking {
+  background: linear-gradient(135deg, rgba(11, 31, 51, 0.98) 0%, rgba(18, 48, 77, 0.95) 100%);
+}
+
+.hero-page-bg::before,
+.page-header-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(242, 140, 40, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-page-bg .container,
+.page-header-hero .container {
+  position: relative;
+  z-index: 2;
 }
 
 .hero-page-bg h1, 
 .hero-page-bg h2, 
-.hero-page-bg p {
+.hero-page-bg p,
+.page-header-hero h1,
+.page-header-hero h2,
+.page-header-hero p {
   color: var(--white);
 }
 
-.hero-page-bg .eyebrow {
+.hero-page-bg h1,
+.page-header-hero h1 {
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  font-weight: 800;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.hero-page-bg .lead,
+.page-header-hero .lead {
+  color: rgba(248, 250, 252, 0.88);
+  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+  max-width: 760px;
+  margin: 0 auto 20px auto;
+  line-height: 1.6;
+}
+
+.hero-page-bg .eyebrow,
+.page-header-hero .eyebrow {
   color: var(--accent);
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 12px;
+}
+
+.page-breadcrumb a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.page-breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.page-breadcrumb .separator {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.75rem;
+}
+
+.page-breadcrumb .active-page {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .hero-home-1::before {
@@ -1719,6 +1821,45 @@ ul, ol {
   color: var(--text-main);
   font-size: 0.95rem;
   transition: all var(--transition-fast);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* Custom Date Picker Input Wrapper */
+.custom-date-picker-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.custom-date-picker-wrapper input[type="date"] {
+  width: 100%;
+  padding-right: 44px;
+}
+
+.custom-date-picker-wrapper .date-icon {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  font-size: 1.15rem;
+  color: var(--primary);
+  z-index: 2;
+  transition: color var(--transition-fast);
+}
+
+.custom-date-picker-wrapper input[type="date"]::-webkit-calendar-picker-indicator,
+.custom-date-picker-wrapper input[type="date"]::-webkit-inner-spin-button,
+.custom-date-picker-wrapper input[type="date"]::-webkit-clear-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  opacity: 0 !important;
 }
 
 .form-textarea {
